@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沉浸式旅行APP概念</title>
+<!-- 引入高级 Web 字体：思源宋体 (主标题) 和 思源黑体 (UI文字) -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@100;300;400&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="./trip.css">
+</head>
+<body>
+
+<div class="app-screen">
+    <!-- Header -->
+    <div class="header">
+        <span class="logo-font">Journey</span>
+        <div class="header-actions" aria-label="页面工具">
+            <div class="intro-popover-wrap">
+                <button class="header-icon-button intro-trigger" type="button" aria-label="查看项目简介">⌘</button>
+                <div class="intro-popover" role="dialog" aria-label="项目简介">
+                    <span class="intro-popover-kicker">About</span>
+                    <strong>山海未至</strong>
+                    <p>沉浸式浏览全球绝美实景，消耗「飞行币」开启 AI 镜像融合，或分享美图赚取航程。我们以虚拟的惊艳为引，唤醒向外求索的心。愿你终能步入真实世界，奔赴未至之山海，于万物之美，重新确认自我的存在。</p>
+                </div>
+            </div>
+            <span class="header-menu-icon" aria-hidden="true">≡</span>
+        </div>
+    </div>
+
+    <!-- 主标题 (高级画册衬线体) -->
+    <h1 class="main-title">山海<br>未至</h1>
+
+    <!-- 极细装饰线 -->
+    <div class="decor-line">
+        <div class="dots"><span></span><span></span><span></span><span></span></div>
+        <div class="line"></div>
+    </div>
+
+    <!-- 极净数据网格 -->
+    <div class="stats-grid">
+        <div class="stat-item">
+            <span class="stat-label">Longitude</span>
+            <span class="stat-value">69°</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">Latitude</span>
+            <span class="stat-value">11°</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">Altitude</span>
+            <span class="stat-value">7200</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">Temp</span>
+            <span class="stat-value">-12°</span>
+        </div>
+    </div>
+
+    <!-- 3D微渲染质感图标卡片 -->
+    <div class="feature-cards">
+        <button class="card feature-button" type="button" data-panel="checkin">
+            <span class="card-icon">↗</span>
+            <span class="card-label">打卡</span>
+        </button>
+        <button class="card feature-button" type="button" data-panel="gallery">
+            <span class="card-icon">⛰</span>
+            <span class="card-label">图册</span>
+        </button>
+        <button class="card feature-button" type="button" data-panel="upload">
+            <span class="card-icon">☼</span>
+            <span class="card-label">上传</span>
+        </button>
+        <button class="card feature-button" type="button" data-panel="coins">
+            <span class="card-icon">◒</span>
+            <span class="card-label">飞行币</span>
+        </button>
+    </div>
+
+    <section class="story-preview">
+        <div class="story-visual">
+            <a class="story-image-card" href="./story.html?v=20260502-copy" aria-label="查看旅拍故事">
+                <span class="story-image-frame">
+                    <img src="./img/1.jpg" alt="海岛风景">
+                </span>
+            </a>
+            <img class="story-person" src="./img/1.1.png" alt="旅行人物剪影">
+        </div>
+        <div class="story-location">希腊 圣托里尼</div>
+
+        <div class="story-meta">
+            <div class="story-copy">
+                <p>从凌晨连轴转的写字楼逃逸，任爱琴海的风吹拂裙摆。</p>
+                <p>在平行的数字时空，允许自己，彻底停下.</p>
+            </div>
+            <a class="story-cta" href="./story.html?v=20260502-copy">打卡同款</a>
+        </div>
+    </section>
+
+    <div class="story-divider"></div>
+
+    <section class="story-preview story-preview--second">
+        <div class="story-visual">
+            <a class="story-image-card" href="./story-2.html" aria-label="查看第二段旅拍故事">
+                <span class="story-image-frame">
+                    <img src="./img/2.jpg" alt="城市教堂风景">
+                </span>
+            </a>
+            <img class="story-person" src="./img/2.1.png" alt="旅途人物剪影">
+        </div>
+        <div class="story-location">广州 圣心教堂</div>
+
+        <div class="story-meta">
+            <div class="story-copy">
+                <p>速食时代，一切轻易。</p>
+                <p>挽手仰望，百年石室的阴影下，我们确认了一种久违的笃定。</p>
+            </div>
+            <a class="story-cta" href="./story-2.html">打卡同款</a>
+        </div>
+    </section>
+
+    <div class="story-divider"></div>
+
+    <section class="story-preview story-preview--third">
+        <div class="story-visual">
+            <div class="story-gallery" aria-label="第三段旅拍照片组">
+                <button class="story-gallery-nav story-gallery-nav--prev" type="button" aria-label="上一张" onclick="this.parentElement.querySelector('.story-gallery-track').scrollBy({ left: -this.parentElement.querySelector('.story-gallery-track').clientWidth, behavior: 'smooth' })">‹</button>
+                <div class="story-gallery-viewport">
+                    <div class="story-gallery-track">
+                <a class="story-gallery-card" href="./story-3.html?v=20260502-copy" aria-label="查看第三段旅拍故事 第一张">
+                            <span class="story-image-frame">
+                                <img src="./img/3.1.jpg" alt="红墙飞雪风景">
+                            </span>
+                        </a>
+                        <a class="story-gallery-card" href="./story-3.html?v=20260502-copy" aria-label="查看第三段旅拍故事 第二张">
+                            <span class="story-image-frame">
+                                <img src="./img/3.2.jpg" alt="红墙树影风景">
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <button class="story-gallery-nav story-gallery-nav--next" type="button" aria-label="下一张" onclick="this.parentElement.querySelector('.story-gallery-track').scrollBy({ left: this.parentElement.querySelector('.story-gallery-track').clientWidth, behavior: 'smooth' })">›</button>
+                <span class="story-avatar story-avatar--photo">
+                    <img src="./img/3.png" alt="女孩头像">
+                </span>
+            </div>
+        </div>
+        <div class="story-location">北京 故宫</div>
+
+        <div class="story-meta">
+            <div class="story-copy">
+                <p>课本里的历史太薄。</p>
+                <p>当我接住这片初雪，指尖触到了六百年前真实的微凉。</p>
+            </div>
+            <a class="story-cta" href="./story-3.html?v=20260502-copy">打卡同款</a>
+        </div>
+    </section>
+
+    <div id="user-feed-root" class="user-feed-root"></div>
+
+    <div id="feed-lightbox" class="feed-lightbox" hidden>
+        <button id="feed-lightbox-close" class="feed-lightbox-close" type="button" aria-label="关闭放大预览">×</button>
+        <div class="feed-lightbox-stage">
+            <img id="feed-lightbox-image" class="feed-lightbox-image" src="" alt="放大预览">
+        </div>
+    </div>
+
+    <div id="home-panel-backdrop" class="home-panel-backdrop"></div>
+    <section id="home-panel" class="home-panel" aria-hidden="true">
+        <div class="home-panel-header">
+            <h2 id="home-panel-title" class="home-panel-title">图册</h2>
+            <button id="home-panel-close" class="home-panel-close" type="button" aria-label="关闭">×</button>
+        </div>
+        <div id="home-panel-body" class="home-panel-body"></div>
+    </section>
+
+    <!-- 3D 元素占位 -->
+    <div class="hero-3d-airplane">
+        <img class="airplane-render" src="./mountain.png" alt="山脉装饰">
+    </div>
+</div>
+
+<script defer src="./trip-state.js"></script>
+<script defer src="./trip-ui.js"></script>
+</body>
+</html>

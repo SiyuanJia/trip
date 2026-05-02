@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>圣心教堂旅拍故事</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Noto+Sans+SC:wght@100;300;400&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --text-main: #f0ece1;
+        --text-soft: rgba(240, 236, 225, 0.82);
+        --text-muted: rgba(240, 236, 225, 0.62);
+        --accent: #b7c5aa;
+        --accent-text: #334038;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    html, body {
+        width: 100%;
+        min-height: 100%;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        background: #f4efe9;
+        font-family: 'Noto Sans SC', sans-serif;
+    }
+
+    .app-screen {
+        width: 375px;
+        height: 812px;
+        position: relative;
+        overflow-x: hidden;
+        overflow-y: auto;
+        border-radius: 40px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        background: #121716;
+        scroll-snap-type: y mandatory;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    .story-stack {
+        height: 100%;
+    }
+
+    @media (max-width: 768px) {
+        body {
+            background: #121716;
+        }
+
+        .app-screen {
+            width: 100vw;
+            height: 100dvh;
+            border-radius: 0;
+            box-shadow: none;
+        }
+    }
+
+    .app-screen::-webkit-scrollbar {
+        display: none;
+    }
+
+    .back-link {
+        position: absolute;
+        top: 28px;
+        left: 24px;
+        z-index: 10;
+        color: var(--text-main);
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 300;
+        letter-spacing: 1px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+    }
+
+    .story-slide {
+        position: relative;
+        height: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        overflow: hidden;
+    }
+
+    .story-media {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .story-slide--one .story-media {
+        object-position: center center;
+    }
+
+    .story-slide--two .story-media {
+        object-position: 52% center;
+    }
+
+    .story-overlay {
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(180deg, rgba(10, 12, 11, 0.18) 0%, rgba(10, 12, 11, 0.05) 34%, rgba(10, 12, 11, 0.18) 68%, rgba(10, 12, 11, 0.52) 100%);
+    }
+
+    .swipe-hint {
+        position: absolute;
+        right: 62px;
+        bottom: 268px;
+        z-index: 2;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        color: rgba(255, 255, 255, 0.48);
+        font-size: 10px;
+        font-weight: 300;
+        letter-spacing: 1.6px;
+        pointer-events: none;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        animation: swipeHintDrift 2.8s ease-in-out infinite;
+    }
+
+    .swipe-hint::before {
+        content: '';
+        width: 1px;
+        height: 34px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.52));
+    }
+
+    .swipe-hint::after {
+        content: '';
+        width: 7px;
+        height: 7px;
+        border-top: 1px solid currentColor;
+        border-left: 1px solid currentColor;
+        transform: rotate(45deg);
+        margin-top: -39px;
+    }
+
+    @keyframes swipeHintDrift {
+        0%, 100% {
+            opacity: 0.18;
+            transform: translateY(8px);
+        }
+
+        44% {
+            opacity: 0.5;
+            transform: translateY(0);
+        }
+    }
+
+    .story-content {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        padding: 98px 28px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        color: var(--text-main);
+    }
+
+    .story-kicker {
+        font-size: 9px;
+        font-weight: 100;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--text-soft);
+        margin-bottom: 12px;
+    }
+
+    .story-title {
+        font-family: 'Noto Serif SC', serif;
+        font-size: 36px;
+        font-weight: 500;
+        line-height: 1.08;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+        text-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .story-caption {
+        max-width: 228px;
+        font-size: 12px;
+        font-weight: 300;
+        line-height: 1.8;
+        color: var(--text-soft);
+        margin-bottom: 24px;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    .story-cta {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--text-main);
+        font-size: 11px;
+        font-weight: 300;
+        letter-spacing: 1.2px;
+        text-decoration: none;
+        padding: 0;
+        box-shadow: none;
+    }
+
+    .story-cta::after {
+        content: '→';
+    }
+</style>
+</head>
+<body>
+
+<div class="app-screen">
+    <div class="story-stack">
+    <a class="back-link" href="./trip.html">← 返回</a>
+
+    <section class="story-slide story-slide--one">
+        <img class="story-media" src="./img/2.2.jpg" alt="城市教堂合影">
+        <div class="story-overlay"></div>
+        <span class="swipe-hint" aria-hidden="true">上滑</span>
+        <div class="story-content">
+            <div class="story-kicker">Cathedral / Wedding Travel</div>
+            <h1 class="story-title">圣心教堂</h1>
+            <p class="story-caption">它是远东最宏伟的石室教堂，历时25年，用上万块坚硬的花岗岩垒砌而成。高耸的哥特式双尖塔直指苍穹，象征着人类脱离尘世、向往崇高的极致渴望。</p>
+            <a class="story-cta" href="#" data-checkin-id="group-2">打卡同款</a>
+        </div>
+    </section>
+
+    <section class="story-slide story-slide--two">
+        <img class="story-media" src="./img/2.3.jpg" alt="教堂门前婚纱背影">
+        <div class="story-overlay"></div>
+        <div class="story-content">
+            <div class="story-kicker">Cathedral / Quiet Moment</div>
+            <h1 class="story-title">回望之间</h1>
+            <p class="story-caption">没有任何一种感情是轻盈的，爱需要花岗岩般的底色。我们在它的荣光下并肩，不求短暂的绚烂，只求在漫长的岁月里，抵御侵蚀，历久弥新。</p>
+            <a class="story-cta" href="#" data-checkin-id="group-2">打卡同款</a>
+        </div>
+    </section>
+    </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'trip-home-state-v1';
+const CHECKIN_REDIRECT_KEY = 'trip-home-open-panel';
+const CHECKIN_MESSAGE_KEY = 'trip-home-checkin-message';
+const CHECKIN_INTENT_KEY = 'trip-home-checkin-intent';
+const FEED_DESCRIPTIONS = [
+    '从凌晨连轴转的写字楼逃逸，任爱琴海的风吹拂裙摆。在平行的数字时空，允许自己，彻底停下.',
+    '速食时代，一切轻易。挽手仰望，百年石室的阴影下，我们确认了一种久违的笃定。',
+    '课本里的历史太薄。当我接住这片初雪，指尖触到了六百年前真实的微凉。'
+];
+const BASE_GROUPS = [
+    { id: 'group-1', title: '蓝顶教堂', coordinate: '希腊 圣托里尼', subtitle: 'Santorini / Greece', image: './img/1.jpg', description: FEED_DESCRIPTIONS[0] },
+    { id: 'group-2', title: '圣心教堂', coordinate: '广州 圣心教堂', subtitle: 'Cathedral / Wedding Travel', image: './img/2.jpg', description: FEED_DESCRIPTIONS[1] },
+    { id: 'group-3', title: '红墙庭院', coordinate: '北京 故宫', subtitle: 'Courtyard / Hanfu Portrait', image: './img/3.1.jpg', description: FEED_DESCRIPTIONS[2] }
+];
+
+function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+}
+
+function createId(prefix) {
+    return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function loadAppState() {
+    const defaultState = {
+        coin: { initialBalance: 100 },
+        ledger: [{ id: 'initial-balance', kind: 'initial', amount: 0, label: '初始飞行币', createdAt: Date.now(), meta: { balance: 100 } }],
+        checkinGroups: clone(BASE_GROUPS),
+        gallery: [],
+        feedUploads: []
+    };
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState;
+        const parsed = JSON.parse(raw);
+        return {
+            coin: parsed.coin || defaultState.coin,
+            ledger: Array.isArray(parsed.ledger) && parsed.ledger.length ? parsed.ledger : defaultState.ledger,
+            checkinGroups: Array.isArray(parsed.checkinGroups) && parsed.checkinGroups.length ? parsed.checkinGroups : defaultState.checkinGroups,
+            gallery: Array.isArray(parsed.gallery) ? parsed.gallery : [],
+            feedUploads: Array.isArray(parsed.feedUploads) ? parsed.feedUploads : []
+        };
+    } catch {
+        return defaultState;
+    }
+}
+
+function saveAppState(state) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+function computeBalance(state) {
+    return state.coin.initialBalance + state.ledger.reduce((sum, entry) => sum + (entry.amount || 0), 0);
+}
+
+function requestCheckIn(groupId) {
+    const state = loadAppState();
+    const group = state.checkinGroups.find((item) => item.id === groupId) || BASE_GROUPS.find((item) => item.id === groupId);
+    if (!group) return;
+    if (computeBalance(state) < 50) {
+        localStorage.setItem(CHECKIN_REDIRECT_KEY, 'coins');
+        localStorage.removeItem(CHECKIN_INTENT_KEY);
+        localStorage.removeItem(CHECKIN_MESSAGE_KEY);
+        window.location.href = './trip.html';
+        return;
+    }
+    localStorage.setItem(CHECKIN_REDIRECT_KEY, 'checkin');
+    localStorage.setItem(CHECKIN_MESSAGE_KEY, '图片生成预计2-3分钟，等待期间可以继续浏览其他页面，图片生成后会存入图册，避免刷新或关闭网页，可能造成任务中断。');
+    localStorage.setItem(CHECKIN_INTENT_KEY, JSON.stringify({ groupId: group.id, sourceType: 'story-page' }));
+    window.location.href = './trip.html';
+}
+
+document.querySelectorAll('[data-checkin-id]').forEach((button) => {
+    button.addEventListener('click', (event) => {
+        event.preventDefault();
+        requestCheckIn(button.dataset.checkinId);
+    });
+});
+</script>
+</body>
+</html>
