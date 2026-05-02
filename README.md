@@ -59,7 +59,7 @@ http://localhost:8000/trip.html
 前端请求地址在 `trip-ui.js` 中配置：
 
 ```js
-const CHECKIN_API_URL = '';
+const CHECKIN_API_URL = 'https://trip-pic-ezdbnnqshe.cn-hongkong.fcapp.run/checkin-image';
 ```
 
 如需接入自己的 AI 生图服务，修改该常量即可。建议接口保持以下约定：
